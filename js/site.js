@@ -666,22 +666,6 @@
     location.href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   });
 
-  /* moving between pages: the current page slides up and away, the next one rises in, like scrolling on */
-  (function () {
-    if (reduce || "onpagereveal" in window) return;
-    document.documentElement.classList.add("pt-enter");
-    requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.remove("pt-enter"); }); });
-    document.addEventListener("click", function (e) {
-      var a = e.target.closest("a[href]"); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank") return;
-      var url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname) || url.pathname === location.pathname) return;
-      e.preventDefault();
-      document.documentElement.classList.add("pt-leave");
-      setTimeout(function () { location.href = url.href; }, 280);
-    });
-    window.addEventListener("pageshow", function (ev) { if (ev.persisted) document.documentElement.classList.remove("pt-leave"); });
-  })();
-
   /* theme */
   document.getElementById("theme").addEventListener("click", function () {
     var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";

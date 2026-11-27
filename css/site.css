@@ -874,17 +874,6 @@ label { font-size: 14.5px; }
 .site-note { margin-top: 20px; padding: 14px 16px; border-radius: 14px; background: var(--warm-tint); color: var(--ink); font-size: 16.5px; line-height: 1.55; max-width: 30em; }
 .stack-text .site-note { color: var(--ink); font-size: 16.5px; }
 
-/* ---------- page to page: like scrolling on to the next part ---------- */
-@view-transition { navigation: auto; }
-::view-transition-old(root) { animation: pt-out .32s cubic-bezier(.4, 0, .2, 1) both; }
-::view-transition-new(root) { animation: pt-in .55s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes pt-out { to { opacity: 0; transform: translateY(-60px); } }
-@keyframes pt-in { from { opacity: 0; transform: translateY(90px); } }
-main, footer { transition: opacity .5s cubic-bezier(.2, .8, .2, 1), transform .55s cubic-bezier(.2, .8, .2, 1); }
-.pt-enter main, .pt-enter footer { opacity: 0; transform: translateY(80px); transition: none; }
-.pt-leave main, .pt-leave footer { opacity: 0; transform: translateY(-50px); transition-duration: .28s; }
-@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
-
 /* ---------- comfortable touch targets ---------- */
 .lang button { min-height: 34px; padding: 6px 13px; }
 .tabs button, .mo-foot button, .sysv-tabs button { min-height: 42px; }
