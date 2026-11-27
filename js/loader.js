@@ -1,5 +1,6 @@
 /* Page loader. Loaded in <head> without defer so the overlay is up before the first paint,
-   then held until the page has loaded. Internal links raise it before leaving the page. */
+   then held until the page has loaded. Links that open another page raise it before leaving;
+   links that jump to a section (#...) never show it, on this page or on the page they open. */
 (function () {
   var root = document.documentElement;
   var KEY = "jx-nav";
@@ -9,10 +10,11 @@
   var LEAVE_DELAY = 780;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var started = Date.now();
-  var cameFromNav = false;
-  try { cameFromNav = sessionStorage.getItem(KEY) === "1"; sessionStorage.removeItem(KEY); } catch (e) {}
+  var arrival = null;
+  try { arrival = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {}
+  var cameFromNav = arrival === "1";
 
-  root.classList.add("jx-ld", "jx-ld-now");
+  if (arrival !== "section") root.classList.add("jx-ld", "jx-ld-now");
   if (cameFromNav) root.classList.add("jx-ready");
 
   function hide() {
@@ -40,6 +42,7 @@
     var url = new URL(a.href, location.href);
     if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
     if (url.pathname === location.pathname && url.search === location.search) return;
+    if (url.hash) { try { sessionStorage.setItem(KEY, "section"); } catch (err) {} return; }
     e.preventDefault();
     try { sessionStorage.setItem(KEY, "1"); } catch (err) {}
     root.classList.remove("jx-ld-now", "jx-ready");
